@@ -56,7 +56,7 @@ RSpec.describe Requests::SelectedItemsValidator do
     end
   end
 
-  describe "'recap_marquand' items" do
+  describe "'recap_marquand_in_library' items" do
     let(:record) do
       instance_double(
         Requests::Submission,
@@ -68,7 +68,7 @@ RSpec.describe Requests::SelectedItemsValidator do
     let(:valid_print_item) do
       {
         'selected' => 'true',
-        'type' => 'recap_marquand',
+        'type' => 'recap_marquand_in_library',
         'item_id' => '32101060162673',
         'delivery_mode_32101060162673' => 'print',
         'pick_up' => 'PH',
@@ -80,7 +80,7 @@ RSpec.describe Requests::SelectedItemsValidator do
     let(:valid_edd_item) do
       {
         'selected' => 'true',
-        'type' => 'recap_marquand',
+        'type' => 'recap_marquand_in_library',
         'item_id' => '32101060221688',
         'delivery_mode_32101060221688' => 'edd',
         'edd_art_title' => 'Φιλοσοφία των Μαθηματικών',
@@ -91,7 +91,7 @@ RSpec.describe Requests::SelectedItemsValidator do
     let(:items) { [valid_print_item] }
 
     describe '#validate' do
-      it 'adds no errors for a valid recap_marquand request' do
+      it 'adds no errors for a valid recap_marquand_in_library request' do
         validator.validate(record)
         expect(record.errors[:items]).to be_empty
       end
@@ -102,7 +102,7 @@ RSpec.describe Requests::SelectedItemsValidator do
         expect(errors_text).not_to include('Please choose a Request Method')
       end
 
-      it 'adds no errors when the valid item is an edd-delivery recap_marquand request' do
+      it 'adds no errors when the valid item is an edd-delivery recap_marquand_in_library request' do
         allow(record).to receive(:items).and_return([valid_edd_item])
         validator.validate(record)
         expect(record.errors[:items]).to be_empty
@@ -110,13 +110,13 @@ RSpec.describe Requests::SelectedItemsValidator do
     end
 
     describe '#validate_selected' do
-      it 'routes a print-delivery recap_marquand item to validate_offsite without error' do
+      it 'routes a print-delivery recap_marquand_in_library item to validate_offsite without error' do
         expect do
           validator.send(:validate_selected, record, valid_print_item)
         end.not_to(change { record.errors[:items].size })
       end
 
-      it 'routes an edd-delivery recap_marquand item to validate_offsite without error' do
+      it 'routes an edd-delivery recap_marquand_in_library item to validate_offsite without error' do
         expect do
           validator.send(:validate_selected, record, valid_edd_item)
         end.not_to(change { record.errors[:items].size })
@@ -124,13 +124,13 @@ RSpec.describe Requests::SelectedItemsValidator do
     end
 
     describe '#validate_user_supplied_enum_for_print' do
-      it 'does not add an error when a print recap_marquand item has a user_supplied_enum' do
+      it 'does not add an error when a print recap_marquand_in_library item has a user_supplied_enum' do
         expect do
           validator.send(:validate_user_supplied_enum_for_print, record, valid_print_item)
         end.not_to(change { record.errors[:items].size })
       end
 
-      it 'adds an error when a print recap_marquand item does not have the user_supplied_enum' do
+      it 'adds an error when a print recap_marquand_in_library item does not have the user_supplied_enum' do
         item = valid_print_item.merge('user_supplied_enum' => '')
         expect do
           validator.send(:validate_user_supplied_enum_for_print, record, item)

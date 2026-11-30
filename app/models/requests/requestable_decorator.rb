@@ -77,7 +77,7 @@ module Requests
 
     def off_site_location
       if recap? && (holding_library == "marquand" || (requestable.cul_avery? && requestable.use_restriction?))
-        "recap_marquand"
+        "recap_marquand_in_library"
       elsif recap?
         "recap"
       else
