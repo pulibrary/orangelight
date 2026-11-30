@@ -30,6 +30,7 @@ class CatalogController < ApplicationController
 
   configure_blacklight do |config|
     # config.add_field_configuration_to_solr_request!
+    config.dark_mode_support = false
     config.raw_endpoint.enabled = true
     config.advanced_search.enabled = false
 
