@@ -1,5 +1,5 @@
 <div aria-live='polite' class='<%= collapse_field %>' id='fields-eed__<%= "#{requestable.preferred_request_id}" %>'>
-  <small id="requestable__type_recap_edd_caption_<%= requestable.preferred_request_id %>" class="form-text brief-msg"><%= I18n.t("requests.#{requestable.off_site_location}_edd.brief_msg", default: I18n.t("requests.default_edd.brief_msg")) %></small>
+  <small id="requestable__type_recap_edd_caption_<%= requestable.preferred_request_id %>" class="form-text brief-msg"><%= I18n.t("requests.#{requestable.off_site_location.delete_suffix('_in_library')}_edd.brief_msg", default: I18n.t("requests.default_edd.brief_msg")) %></small>
   <div class="card card-body bg-light">
     <fieldset class="mb-3 required">
       <%= label_tag "requestable__edd_art_title_#{requestable.preferred_request_id}", 'Article/Chapter Title (Required)', class: 'control-label col-sm-12' %>
