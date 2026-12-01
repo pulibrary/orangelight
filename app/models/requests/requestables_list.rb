@@ -30,7 +30,7 @@ module Requests
     end
 
     def too_many_items?
-      holding.items&.count&.> 500
+      holding.items&.count&.> 1000
     end
 
     ## Loads item availability through the Request Bibdata service using the items_by_mfhd method
