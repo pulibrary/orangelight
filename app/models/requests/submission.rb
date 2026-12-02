@@ -170,7 +170,7 @@ module Requests
       end
 
       def recap_no_items?(item)
-        item["library_code"] == 'recap' && (item["type"] == "digitize_fill_in" || item["type"] == "recap_no_items" || item['null_item'] == "true")
+        (item["library_code"] == 'recap' || item["library_code"] == 'recap_marquand_in_library') && (item["type"] == "digitize_fill_in" || item["type"] == "recap_no_items" || item['null_item'] == "true")
       end
 
       # :reek:UtilityFunction
@@ -184,7 +184,7 @@ module Requests
       end
 
       def off_site?(library_code)
-        library_code == 'recap' || library_code == 'marquand' || library_code == 'recap_marquand' || library_code == 'annex'
+        library_code == 'recap' || library_code == 'marquand' || library_code == 'recap_marquand_in_library' || library_code == 'annex'
       end
 
       def print?(item)
