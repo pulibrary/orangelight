@@ -16,9 +16,9 @@ RSpec.describe "Health Check", type: :request do
   let(:illiad_stub) do
     stub_request(:get, illiad_url).to_return(body: "ILLiad Platform Version: 9.2.2.0", status: 200)
   end
-  let(:aeon_url) { "https://princeton.aeon.atlas-sys.com/aeon/api/SystemInformation/Version" }
+  let(:aeon_url) { "https://princeton.aeon.atlas-sys.com/logon" }
   let(:aeon_stub) do
-    stub_request(:get, aeon_url).to_return(body: "1.5.2.0", status: 200)
+    stub_request(:get, aeon_url).to_return(body: "<html><head><title>Aeon</title></head><body><h1>Aeon</h1></body></html>", status: 200)
   end
   let(:scsb_url) { "https://scsb.recaplib.org:9093" }
   let(:scsb_stub) do
