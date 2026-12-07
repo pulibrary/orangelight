@@ -16,6 +16,9 @@ development:
 test: &test
   adapter: solr
   url: <%= ENV['SOLR_URL'] || "http://#{ENV["lando_orangelight_test_solr_conn_host"] || "127.0.0.1"}:#{ENV['SOLR_TEST_PORT'] || ENV["lando_orangelight_test_solr_conn_port"] || 8983}/solr/orangelight-core-test" %>
+  open_timeout: 2
+  write_timeout: 10
+  read_timeout: 10
 staging:
   adapter: solr
   url: <%= ENV['SOLR_URL'] || "http://127.0.0.1:8983/solr/blacklight-core" %>
@@ -28,4 +31,7 @@ dedupe:
 production:
   adapter: solr
   url: <%= ENV['SOLR_URL'] || "http://127.0.0.1:8983/solr/blacklight-core" %>
+  open_timeout: 2
+  write_timeout: 10
+  read_timeout: 10
 mincount: 1
