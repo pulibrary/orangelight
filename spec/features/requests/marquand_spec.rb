@@ -106,7 +106,7 @@ describe 'requests for Marquand items', type: :feature, requests: true do
       end
       it 'is available for an EDD request or In Library Use (no physical delivery) at Marquand only' do
         visit("requests/#{bib_id}?mfhd=#{holding_id}")
-        expect(page).to have_content I18n.t('requests.recap_edd.brief_msg')
+        expect(page).to have_content I18n.t('requests.recap_marquand_edd.brief_msg')
         expect(page).to have_content 'Electronic Delivery'
         expect(page).to have_content 'Available for In Library Use'
         expect(page).to have_content 'Pick-up location: Marquand Library'
@@ -115,7 +115,7 @@ describe 'requests for Marquand items', type: :feature, requests: true do
       end
       it 'can be requested electronically' do
         visit("requests/#{bib_id}?mfhd=#{holding_id}")
-        choose("requestable__delivery_mode_#{item_id}_edd") # chooses 'edd' radio button
+        choose("requestable__delivery_mode_#{item_id}_edd")
         fill_in "Title", with: "my stuff"
         expect do
           click_button 'Request this Item'

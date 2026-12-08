@@ -172,7 +172,7 @@ module Requests
 
     def recap_in_library_email(submission)
       # only send an email to the libraries if this is a marquand request
-      request_email(submission:, subject_key: 'requests.recap_marquand.email_subject', destination_key: 'requests.recap_marquand.email_destination') if Submission.new_from_hash(submission).marquand?
+      request_email(submission:, subject_key: 'requests.recap_marquand_in_library.email_subject', destination_key: 'requests.recap_marquand_in_library.email_destination') if Submission.new_from_hash(submission).marquand?
     end
 
     def recap_in_library_confirmation(submission)
