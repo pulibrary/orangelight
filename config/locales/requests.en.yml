@@ -89,9 +89,14 @@ en:
       access_msg: 'Access Users must obtain a pass to enter the Library.'
     on_shelf_no_items:
       brief_msg: "Requests for pick-up typically take 2 business days to process."
-    recap_marquand:
+    recap_marquand_in_library:
       email_destination: 'marquandoffsite@princeton.edu'
-      email_subject: "Patron Initiated Catalog Request - ReCAP"
+      in_library_use_msg_html: To view your item, please follow the instructions in the email notifying you the item is available.
+      delivery_label: "Available for In Library Use"
+      brief_msg: "Marquand Item off-site at ReCAP facility. Requests typically take 2-4 business days."
+      email_subject: "Patron Initiated Catalog Request Recap In Library Confirmation"
+      confirmation_subject: "Patron Initiated Catalog Request In Library Confirmation"
+      email_conf_msg: "Your request for this item has been received. Once we complete our processing, you'll receive an email stating that the book is available for pick-up."
     recap:
       email_subject: "Patron Initiated Catalog Request Confirmation"
       delivery_label: "Physical Item Delivery"
@@ -113,8 +118,6 @@ en:
       email_conf_msg: "Electronic document delivery requests typically take 1-2 business days to process. You will receive an email including a link where you can download your scanned section in the that timeframe. If there is a problem fulfilling your request a member of our Library Staff will contact you."
       access_msg: 'Access Users are not eligible for Electronic Delivery Services requests.'
       note_msg: 'All scans will be in black and white unless color is noted.'
-    recap_marquand:
-      in_library_use_msg_html: To view your item, please follow the instructions in the email notifying you the item is available.
     recap_no_items:
       email: "recapproblems@princeton.edu"
       email_subject: "ReCAP Non-Barcoded Request."
@@ -152,13 +155,7 @@ en:
       delivery_label: "Available for In Library Use"
       brief_msg: "Item off-site at ReCAP facility. Request for delivery in 1-2 business days."
       email_subject: "Patron Initiated Catalog Request In Library Confirmation"
-      email_conf_msg: "Your request for this item has been received. Once we complete our processing, you'll receive an email stating that the book is available for pick-up."
-    recap_marquand_in_library:
-      delivery_label: "Available for In Library Use"
-      brief_msg: "Marquand Item off-site at ReCAP facility. Requests typically take 2-4 business days."
-      email_subject: "Patron Initiated Catalog Request Recap In Library Confirmation"
-      confirmation_subject: "Patron Initiated Catalog Request In Library Confirmation"
-      email_conf_msg: "Your request for this item has been received. Once we complete our processing, you'll receive an email stating that the book is available for pick-up."
+      email_conf_msg: "Your request for this item has been received. Once we complete our processing, you'll receive an email stating that the book is available for pick-up."  
     marquand_edd:
       confirmation_subject: "Electronic Document Delivery Request Confirmation"
       brief_msg: "Request articles or book chapters. They will be delivered as a PDF file in 4-8 business days. Please use the title field to indicate the article or chapter you wish to obtain. Use the notes field for additional comments or instructions. The Library complies with all applicable copyright laws."
