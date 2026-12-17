@@ -2,8 +2,7 @@ import StatusDisplay from './status_display.js';
 
 export default class AvailabilityBase {
   constructor() {
-    this.bibdata_base_url = document.body.getAttribute('data-bibdata-base-url');
-    this.availability_url = `${this.bibdata_base_url}/availability`;
+    this.availability_url = '/availability/scsb';
     this.status_display = new StatusDisplay();
   }
 

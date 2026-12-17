@@ -8,6 +8,7 @@
 */
 import AvailabilityBase from './availability_base.js';
 import { isAlmaId } from './ids.js';
+import AlertManager from './alert_manager';
 
 export default class AvailabilitySearchResults extends AvailabilityBase {
   constructor() {
@@ -88,6 +89,7 @@ export default class AvailabilitySearchResults extends AvailabilityBase {
   }
 
   request_search_results_availability() {
+    const csrfToken = document.querySelector('meta[name="csrf-token"]').content;
     const bib_ids = this.#record_ids();
     if (bib_ids.length < 1) {
       return;
@@ -101,14 +103,23 @@ export default class AvailabilitySearchResults extends AvailabilityBase {
 
     for (let i = 0; i < batches.length; i++) {
       const batch_ids = batches[i].join(',');
-      const batch_url =
-        this.bibdata_base_url +
-        '/bibliographic/availability.json?bib_ids=' +
-        batch_ids;
+      const batch_url = '/availability.json?bib_ids=' + batch_ids;
       console.log('batch: ' + i + ', url: ' + batch_url);
-      fetch(batch_url)
+      fetch(batch_url, {
+        headers: {
+          'X-CSRF-Token': csrfToken,
+        },
+        credentials: 'same-origin',
+      })
         .then((response) => {
-          if (!response.ok) {
+          if (response.status === 404 && !this.#logged_in()) {
+            console.lop('should alert');
+            const alertManager = new AlertManager();
+            const data = {
+              message: 'Please login to view availability information',
+            };
+            alertManager.displaySuccess(data);
+          } else if (!response.ok) {
             throw new Error(`HTTP status: ${response.status}`);
           }
           return response.json();
@@ -287,6 +298,12 @@ export default class AvailabilitySearchResults extends AvailabilityBase {
     // This is the desired behavior for this temporary location.
     return document.querySelector(
       `*[data-availability-record='true'][data-holding-id='${holding_id}'] .lux-text-style`
+    );
+  }
+
+  #logged_in() {
+    return Array.from(document.querySelectorAll('a')).some(
+      (element) => element.textContent.trim() === 'Log Out'
     );
   }
 }

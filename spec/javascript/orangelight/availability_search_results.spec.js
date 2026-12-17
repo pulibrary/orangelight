@@ -21,10 +21,6 @@ describe('AvailabilitySearchResults', function () {
   let searchResults;
 
   beforeEach(() => {
-    document.body.setAttribute(
-      'data-bibdata-base-url',
-      'https://bibdata.princeton.edu'
-    );
     searchResults = new AvailabilitySearchResults();
     vi.clearAllMocks();
   });

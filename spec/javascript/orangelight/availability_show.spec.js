@@ -23,10 +23,6 @@ describe('AvailabilityShow', function () {
   let availabilityShow;
 
   beforeEach(() => {
-    document.body.setAttribute(
-      'data-bibdata-base-url',
-      'https://bibdata.princeton.edu'
-    );
     availabilityShow = new AvailabilityShow();
     vi.clearAllMocks();
     window.location.pathname = '/catalog/123456789';
