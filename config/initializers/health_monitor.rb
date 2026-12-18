@@ -11,7 +11,9 @@ Rails.application.config.after_initialize do
       file_config.filename = "public/remove-from-nginx"
     end
 
-    config.add_custom_provider(AeonStatus)
+    # Atlas hosting seems to be blocking this check via cloudflare
+    # It is generating thousands of error an hour
+    # config.add_custom_provider(AeonStatus)
     config.add_custom_provider(BibdataStatus)
     config.add_custom_provider(IlliadStatus)
     config.add_custom_provider(ScsbStatus)
