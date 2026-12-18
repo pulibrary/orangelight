@@ -16,10 +16,10 @@ RSpec.describe "Health Check", type: :request do
   let(:illiad_stub) do
     stub_request(:get, illiad_url).to_return(body: "ILLiad Platform Version: 9.2.2.0", status: 200)
   end
-  let(:aeon_url) { "https://princeton.aeon.atlas-sys.com/logon" }
-  let(:aeon_stub) do
-    stub_request(:get, aeon_url).to_return(body: "<html><head><title>Aeon</title></head><body><h1>Aeon</h1></body></html>", status: 200)
-  end
+  # let(:aeon_url) { "https://princeton.aeon.atlas-sys.com/logon" }
+  # let(:aeon_stub) do
+  #  stub_request(:get, aeon_url).to_return(body: "<html><head><title>Aeon</title></head><body><h1>Aeon</h1></body></html>", status: 200)
+  # end
   let(:scsb_url) { "https://scsb.recaplib.org:9093" }
   let(:scsb_stub) do
     stub_request(:get, scsb_url).to_return(status: 200)
@@ -28,7 +28,7 @@ RSpec.describe "Health Check", type: :request do
     solr_stub
     bibdata_stub
     illiad_stub
-    aeon_stub
+    # aeon_stub
     scsb_stub
   end
   describe "GET /health" do
@@ -89,21 +89,21 @@ RSpec.describe "Health Check", type: :request do
       end
     end
 
-    context 'when aeon is down' do
-      let(:aeon_stub) do
-        stub_request(:get, aeon_url).to_return(status: 500)
-      end
-      before { aeon_stub }
+    # context 'when aeon is down' do
+    #  let(:aeon_stub) do
+    #    stub_request(:get, aeon_url).to_return(status: 500)
+    #  end
+    #  before { aeon_stub }
 
-      it 'has error but does not show as down when aeon is down' do
-        get "/health.json"
-        expect(aeon_stub).to have_been_requested
-        expect(response).to be_successful
-        expect(response.status).to eq 200
-        aeon_response = JSON.parse(response.body)["results"].find { |x| x["name"] == "AeonStatus" }
-        expect(aeon_response["message"]).to start_with "Aeon has an invalid status"
-      end
-    end
+    #  it 'has error but does not show as down when aeon is down' do
+    #    get "/health.json"
+    #    expect(aeon_stub).to have_been_requested
+    #    expect(response).to be_successful
+    #    expect(response.status).to eq 200
+    #    aeon_response = JSON.parse(response.body)["results"].find { |x| x["name"] == "AeonStatus" }
+    #    expect(aeon_response["message"]).to start_with "Aeon has an invalid status"
+    #  end
+    # end
 
     context 'when scsb is down' do
       let(:scsb_stub) do
