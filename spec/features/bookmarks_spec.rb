@@ -59,6 +59,8 @@ RSpec.describe 'bookmarks' do
 
     it "updates the count of bookmarks when a user removes a bookmark", js: true do
       stub_holding_locations
+      stub_request(:get, "https://bibdata-staging.lib.princeton.edu/bibliographic/availability.json?bib_ids=99122304923506421")
+        .to_return(status: 200, body: "{}")
       Bookmark.create(user:, document_id: "99122304923506421", document_type: "SolrDocument")
       login_as user
       visit "/bookmarks"

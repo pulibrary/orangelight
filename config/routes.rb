@@ -85,7 +85,7 @@ Rails.application.routes.draw do
   end
 
   # Fallbacks for users not logged in or on the network
-  get '/availability(/scsb)', to: ->(_env) { [401, {}, ['Login to access availability data']]}
+  get '/availability(/scsb)', to: ->(_env) { [401, {}, ['Login to access availability data']] }
 
   get '/notes' => 'high_voltage/pages#show', id: 'notes'
   get '/help' => 'high_voltage/pages#show', id: 'help'
