@@ -81,7 +81,7 @@ Rails.application.routes.draw do
 
   constraints(AuthenticatedOrIpRangeConstraint.new) do
     get '/availability', to: 'availability#availability'
-    get 'availability/scsb', to: 'availability#scsb_availability'
+    get '/availability/scsb', to: 'availability#scsb_availability'
   end
 
   # Fallbacks for users not logged in or on the network

@@ -8,7 +8,6 @@
 */
 import AvailabilityBase from './availability_base.js';
 import { isAlmaId } from './ids.js';
-import AlertManager from './alert_manager';
 
 export default class AvailabilitySearchResults extends AvailabilityBase {
   constructor() {
