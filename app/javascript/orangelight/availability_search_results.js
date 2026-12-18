@@ -105,12 +105,7 @@ export default class AvailabilitySearchResults extends AvailabilityBase {
       const batch_ids = batches[i].join(',');
       const batch_url = '/availability.json?bib_ids=' + batch_ids;
       console.log('batch: ' + i + ', url: ' + batch_url);
-      fetch(batch_url, {
-        headers: {
-          'X-CSRF-Token': csrfToken,
-        },
-        credentials: 'same-origin',
-      })
+      fetch(batch_url)
         .then((response) => {
           if (!response.ok) {
             throw new Error(`HTTP status: ${response.status}`);
