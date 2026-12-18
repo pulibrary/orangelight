@@ -28,6 +28,7 @@ defaults: &defaults
     client_secret: <%= ENV['LIBANSWERS_CLIENT_SECRET'] || '12345' %>
   browse_lists:
     csv_length: 9_000_000
+  local_network_ip_ranges: <%= ENV['LOCAL_NETWORK_IP_RANGES'] || ["::1/128"] %>
 
 development:
   <<: *defaults
@@ -43,6 +44,7 @@ development:
     queue_id: <%= ENV['MISSING_ITEM_QUEUE_ID'] %>
   browse_lists:
     csv_length: 224
+  local_network_ip_ranges: <%= ENV['LOCAL_NETWORK_IP_RANGES'] || ["::1/128"] %>
 test:
   <<: *defaults
   feedback_form:
@@ -72,6 +74,7 @@ production:
   events:
     server: <%= ENV['OL_RABBIT_SERVER'] || 'amqp://localhost:5672' %>
     exchange: 'orangelight_events'
+  local_network_ip_ranges: <%= ENV['LOCAL_NETWORK_IP_RANGES'] || ["::1/128"] %>
 
 staging:
   <<: *defaults

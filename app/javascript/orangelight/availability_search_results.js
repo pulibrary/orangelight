@@ -112,14 +112,7 @@ export default class AvailabilitySearchResults extends AvailabilityBase {
         credentials: 'same-origin',
       })
         .then((response) => {
-          if (response.status === 404 && !this.#logged_in()) {
-            console.lop('should alert');
-            const alertManager = new AlertManager();
-            const data = {
-              message: 'Please login to view availability information',
-            };
-            alertManager.displaySuccess(data);
-          } else if (!response.ok) {
+          if (!response.ok) {
             throw new Error(`HTTP status: ${response.status}`);
           }
           return response.json();
@@ -298,12 +291,6 @@ export default class AvailabilitySearchResults extends AvailabilityBase {
     // This is the desired behavior for this temporary location.
     return document.querySelector(
       `*[data-availability-record='true'][data-holding-id='${holding_id}'] .lux-text-style`
-    );
-  }
-
-  #logged_in() {
-    return Array.from(document.querySelectorAll('a')).some(
-      (element) => element.textContent.trim() === 'Log Out'
     );
   }
 }

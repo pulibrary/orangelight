@@ -3,8 +3,8 @@ require 'ipaddr'
 
 class AuthenticatedOrIpRangeConstraint
   def initialize
-    # @ranges = ["::1/128"].map { |range| IPAddr.new(range) }
-    @ranges = ["130.0.0.1/15"].map { |range| IPAddr.new(range) }
+    @ranges = Rails.application.config_for(:orangelight)['local_network_ip_ranges']
+      .map { |range| IPAddr.new(range) }
   end
 
   def matches?(request)
