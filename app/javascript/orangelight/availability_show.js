@@ -127,13 +127,7 @@ export default class AvailabilityShow extends AvailabilityBase {
   }
 
   request_show_availability(allowRetry) {
-    const csrfToken = document.querySelector('meta[name="csrf-token"]').content;
-    fetch(this.availability_url_show(), {
-      headers: {
-        'X-CSRF-Token': csrfToken,
-      },
-      credentials: 'same-origin',
-    })
+    fetch(this.availability_url_show())
       .then((response) => {
         if (response.status === 429) {
           if (allowRetry) {

@@ -89,7 +89,6 @@ export default class AvailabilitySearchResults extends AvailabilityBase {
   }
 
   request_search_results_availability() {
-    const csrfToken = document.querySelector('meta[name="csrf-token"]').content;
     const bib_ids = this.#record_ids();
     if (bib_ids.length < 1) {
       return;

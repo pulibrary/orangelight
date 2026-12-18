@@ -36,6 +36,7 @@ detectors:
     - Requests::ApplicationHelper#pick_up_choices
     - Blacklight::Document::JsonLd#date
     - Requests::Router#initialize
+    - Requests::Bibdata#get_availability
   ControlParameter:
     exclude:
     - ApplicationController#after_sign_out_path_for
@@ -54,6 +55,7 @@ detectors:
     - Requests::Illiad#genere
     - Requests::Illiad#identifiers_for_type
     - Requests::Patron#initialize
+    - Requests::Bibdata#get_availability
   DataClump:
     exclude:
     - HoldingsHelper

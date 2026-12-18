@@ -32,12 +32,7 @@ describe('AvailabilitySearchResults', function () {
 
   test('it loads and initializes correctly', () => {
     expect(searchResults).toBeDefined();
-    expect(searchResults.bibdata_base_url).toBe(
-      'https://bibdata.princeton.edu'
-    );
-    expect(searchResults.availability_url).toBe(
-      'https://bibdata.princeton.edu/availability'
-    );
+    expect(searchResults.availability_url).toBe('/availability/scsb');
     expect(searchResults.status_display).toBeDefined();
   });
 
@@ -431,10 +426,10 @@ describe('AvailabilitySearchResults', function () {
       searchResults.request_search_results_availability();
       await new Promise(setImmediate);
       expect(fetchSpy).not.toHaveBeenCalledWith(
-        'http://mock_url/bibliographic/availability.json?bib_ids=99125410673606421,99125410673606421,9949378963506421'
+        '/availability.json?bib_ids=99125410673606421,99125410673606421,9949378963506421'
       );
       expect(fetchSpy).toHaveBeenCalledWith(
-        'http://mock_url/bibliographic/availability.json?bib_ids=99125410673606421,9949378963506421'
+        '/availability.json?bib_ids=99125410673606421,9949378963506421'
       );
       expect(processSpy).toHaveBeenCalledWith(mockJson);
     });

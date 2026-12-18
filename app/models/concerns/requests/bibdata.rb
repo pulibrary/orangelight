@@ -24,11 +24,11 @@ module Requests
       parse_response(response)
     end
 
-    def get_availability(bib_ids, deep = false)
+    def get_availability(bib_ids, deep: false)
       response = bibdata_conn.get "/bibliographic/availability.json?#{'deep=true&' if deep}bib_ids=#{bib_ids}"
       parse_response(response)
     end
-    
+
     def get_scsb_availability_from_barcodes(barcodes)
       response = bibdata_conn.get("/availability", { barcodes: barcodes })
       parse_response(response)

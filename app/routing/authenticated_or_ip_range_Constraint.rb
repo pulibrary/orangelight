@@ -1,10 +1,12 @@
 # frozen_string_literal: true
 require 'ipaddr'
 
+# This class lets us limit who can access an route so
+# we can filter out bot traffic from APIs with restrictions or limits
 class AuthenticatedOrIpRangeConstraint
   def initialize
     @ranges = Rails.application.config_for(:orangelight)['local_network_ip_ranges']
-      .map { |range| IPAddr.new(range) }
+                   .map { |range| IPAddr.new(range) }
   end
 
   def matches?(request)
