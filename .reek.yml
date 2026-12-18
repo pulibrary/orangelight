@@ -664,6 +664,7 @@ detectors:
     - FacetedQueryService#get_fq_solr_response
     - HoldingRequestsBuilder#build
     - Requests::BibdataService#self.delivery_locations
+    - AvailabilityController#scsb_availability
   UncommunicativeMethodName:
     exclude:
     - Blacklight::Marc::DocumentExtension#marc_record_from_marc21
@@ -811,3 +812,4 @@ detectors:
     - HoldingRequestsAdapter#temp_location_code
     - HoldingRequestsAdapter#unavailable_holding?
     - LinkedDocumentResolver::LinkedDocuments#bib_id?
+    - AuthenticatedOrIpRangeConstraint#logged_in?
