@@ -101,10 +101,7 @@ export default class AvailabilitySearchResults extends AvailabilityBase {
 
     for (let i = 0; i < batches.length; i++) {
       const batch_ids = batches[i].join(',');
-      const batch_url =
-        this.bibdata_base_url +
-        '/bibliographic/availability.json?bib_ids=' +
-        batch_ids;
+      const batch_url = '/availability.json?bib_ids=' + batch_ids;
       console.log('batch: ' + i + ', url: ' + batch_url);
       fetch(batch_url)
         .then((response) => {

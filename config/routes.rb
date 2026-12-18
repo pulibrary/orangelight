@@ -79,6 +79,14 @@ Rails.application.routes.draw do
                                 constraints: ->(r) { r.params[:PAGE] == 'pbLogon' }
   get '/cgi-bin/Pwebrecon.cgi', to: 'catalog#alma'
 
+  constraints(AuthenticatedOrIpRangeConstraint.new) do
+    get '/availability', to: 'availability#availability'
+    get '/availability/scsb', to: 'availability#scsb_availability'
+  end
+
+  # Fallbacks for users not logged in or on the network
+  get '/availability(/scsb)', to: ->(_env) { [401, {}, ['Login to access availability data']] }
+
   get '/notes' => 'high_voltage/pages#show', id: 'notes'
   get '/help' => 'high_voltage/pages#show', id: 'help'
   get '/dataset' => 'high_voltage/pages#show', id: 'dataset'

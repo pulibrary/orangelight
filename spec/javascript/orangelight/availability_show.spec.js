@@ -23,10 +23,6 @@ describe('AvailabilityShow', function () {
   let availabilityShow;
 
   beforeEach(() => {
-    document.body.setAttribute(
-      'data-bibdata-base-url',
-      'https://bibdata.princeton.edu'
-    );
     availabilityShow = new AvailabilityShow();
     vi.clearAllMocks();
     window.location.pathname = '/catalog/123456789';
@@ -39,12 +35,7 @@ describe('AvailabilityShow', function () {
 
   test('it loads and initializes correctly', () => {
     expect(availabilityShow).toBeDefined();
-    expect(availabilityShow.bibdata_base_url).toBe(
-      'https://bibdata.princeton.edu'
-    );
-    expect(availabilityShow.availability_url).toBe(
-      'https://bibdata.princeton.edu/availability'
-    );
+    expect(availabilityShow.availability_url).toBe('/availability/scsb');
     expect(availabilityShow.status_display).toBeDefined();
   });
 
@@ -76,9 +67,7 @@ describe('AvailabilityShow', function () {
       `;
       const url = availabilityShow.availability_url_show();
 
-      expect(url).toBe(
-        'https://bibdata.princeton.edu/bibliographic/availability.json?deep=true&bib_ids=123456789'
-      );
+      expect(url).toBe('/availability.json?deep=true&bib_ids=123456789');
     });
   });
 
@@ -486,7 +475,7 @@ describe('AvailabilityShow', function () {
     await new Promise(setImmediate);
 
     expect(fetchSpy).toHaveBeenCalledWith(
-      'http://mock_url/bibliographic/availability.json?deep=true&bib_ids=9932127373506421'
+      '/availability.json?deep=true&bib_ids=9932127373506421'
     );
     expect(fetchSpy).toHaveBeenCalledTimes(1);
     expect(processSpy).toHaveBeenCalledWith(mockJson);
@@ -666,7 +655,7 @@ describe('AvailabilityShow', function () {
     await new Promise(setImmediate);
 
     expect(fetchSpy).toHaveBeenCalledWith(
-      'http://mock_url/bibliographic/availability.json?deep=true&bib_ids=99125489925606421,99125489799906421,99576993506421'
+      '/availability.json?deep=true&bib_ids=99125489925606421,99125489799906421,99576993506421'
     );
     expect(fetchSpy).toHaveBeenCalledTimes(1);
     expect(processSpy).toHaveBeenCalledWith(holding_records);
@@ -699,11 +688,9 @@ describe('AvailabilityShow', function () {
     availabilityShow.request_show_page_availability(true);
     await new Promise(setImmediate);
     expect(fetchSpy).toHaveBeenCalledWith(
-      'https://bibdata.princeton.edu/bibliographic/availability.json?deep=true&bib_ids=9938928443506421'
+      '/availability.json?deep=true&bib_ids=9938928443506421'
     );
-    expect(fetchSpy).toHaveBeenCalledWith(
-      'https://bibdata.princeton.edu/availability?scsb_id=2579633'
-    );
+    expect(fetchSpy).toHaveBeenCalledWith('/availability/scsb?scsb_id=2579633');
   });
   describe('Holding location group label updates', () => {
     test('it updates holding location group label when it has only one holding and it has changed in Alma', async () => {
@@ -822,7 +809,7 @@ describe('AvailabilityShow', function () {
       await new Promise(setImmediate);
 
       expect(fetchSpy).toHaveBeenCalledWith(
-        'http://mock_url/bibliographic/availability.json?deep=true&bib_ids=99125410673606421'
+        '/availability.json?deep=true&bib_ids=99125410673606421'
       );
       expect(fetchSpy).toHaveBeenCalledTimes(1);
       expect(processSpy).toHaveBeenCalledWith(holding_records);
@@ -983,7 +970,7 @@ describe('AvailabilityShow', function () {
       await new Promise(setImmediate);
 
       expect(fetchSpy).toHaveBeenCalledWith(
-        'http://mock_url/bibliographic/availability.json?deep=true&bib_ids=99125410673606421'
+        '/availability.json?deep=true&bib_ids=99125410673606421'
       );
       expect(fetchSpy).toHaveBeenCalledTimes(1);
       expect(processSpy).toHaveBeenCalledWith(holding_records);

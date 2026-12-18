@@ -27,7 +27,7 @@ export default class AvailabilityShow extends AvailabilityBase {
   /* example with three host ids: https://bibdata.princeton.edu/bibliographic/availability.json?deep=true&bib_ids=9923427953506421,99125038613506421,99125026373506421,99124945733506421 */
   // the record id is 9923427953506421
   availability_url_show() {
-    return `${this.bibdata_base_url}/bibliographic/availability.json?deep=true&bib_ids=${this.#almaBibliographicIds().join(',')}`;
+    return `/availability.json?deep=true&bib_ids=${this.#almaBibliographicIds().join(',')}`;
   }
 
   request_availability(allowRetry) {
