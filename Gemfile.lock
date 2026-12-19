@@ -456,7 +456,7 @@ GEM
       time
       uri
     openssl (4.0.2)
-    opentelemetry-api (1.11.1)
+    opentelemetry-api (1.12.0)
       logger
     opentelemetry-common (0.25.2)
       opentelemetry-api (~> 1.0)
@@ -521,7 +521,7 @@ GEM
       opentelemetry-instrumentation-concurrent_ruby (~> 0.25)
     opentelemetry-instrumentation-rake (0.6.0)
       opentelemetry-instrumentation-base (~> 0.25)
-    opentelemetry-instrumentation-sidekiq (0.29.0)
+    opentelemetry-instrumentation-sidekiq (0.29.1)
       opentelemetry-instrumentation-base (~> 0.25)
     opentelemetry-logs-api (0.7.0)
       opentelemetry-api (~> 1.0)
