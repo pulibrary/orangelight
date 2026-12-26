@@ -29,7 +29,7 @@
     "jsdom": "^31.3.0",
     "lint-staged": "^17.6.2",
     "prettier": "^3.10.1",
-    "sass-embedded": "^1.109.0",
+    "sass-embedded": "^2.2.0",
     "simple-git-hooks": "^2.14.0",
     "stylelint": "^16.26.1",
     "stylelint-config-standard-scss": "^16.0.0",
