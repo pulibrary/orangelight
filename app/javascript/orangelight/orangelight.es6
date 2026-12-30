@@ -90,9 +90,11 @@ export function orangelight() {
     }
   }
 
-  document.querySelectorAll('.clickable-row').forEach((row) => {
-    row.addEventListener('click', function (e) {
-      window.location = e.currentTarget.href;
+  document.querySelectorAll('.clickable-row[data-href]').forEach((row) => {
+    row.addEventListener('click', (event) => {
+      if (!event.defaultPrevented && !event.target.closest('a[href]')) {
+        window.location.assign(row.dataset.href);
+      }
     });
   });
 
